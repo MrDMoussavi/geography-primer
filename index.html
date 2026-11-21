@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16202a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Geo Primer">
 <title>The Geography Primer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -496,6 +499,12 @@ function close(){res.classList.remove('on'); }
 res.addEventListener('click',()=>{close(); q.value='';});
 document.addEventListener('click',e=>{if(!e.target.closest('.search')) close();});
 
+/* ---------- install as an app + offline (only when served from the website) ---------- */
+if(location.protocol==='https:'||location.hostname==='localhost'){
+  const L=(rel,href)=>{const l=document.createElement('link');l.rel=rel;l.href=href;document.head.appendChild(l);};
+  L('manifest','manifest.webmanifest'); L('apple-touch-icon','icon-180.png');
+  if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
 route();
 </script>
 </body>
