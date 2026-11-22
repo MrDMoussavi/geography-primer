@@ -177,6 +177,11 @@ a.unit:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
 .btn.quiz{background:var(--t);color:var(--c);border-color:var(--t)}
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;padding:2px 9px;border-radius:8px;background:#fff4d6;color:#8a5a00;white-space:nowrap}
 .badge.off{background:#eef1f2;color:var(--muted);font-weight:700}
+.qhead{display:flex;align-items:center;gap:14px;margin:6px 0 12px;flex-wrap:wrap}
+.qhead .qbar2{flex:1 1 220px;height:12px;border-radius:7px;background:#e6eaec;overflow:hidden}
+.qhead .qbar2 i{display:block;height:100%;background:var(--c);border-radius:7px}
+.qhead .qn{font-size:15px;font-weight:800;color:var(--c);white-space:nowrap}
+.qpanel .qgrid{margin-top:2px}
 .prog{margin-top:12px;max-width:420px}
 .prog .bar{height:9px;border-radius:6px;background:#e6eaec;overflow:hidden}
 .prog .bar i{display:block;height:100%;background:var(--c);border-radius:6px}
@@ -208,6 +213,36 @@ a.unit:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
 .btn.go2{background:var(--c);color:#fff}
 .btn.ghost{background:#fff;color:var(--c);border-color:var(--c)}
 
+/* CURRICULUM */
+.cur h1{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:4px 0 18px}
+.cyear{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.cyear>b{font-size:18px;display:block;margin-bottom:6px}
+.cgrid{display:grid;grid-template-columns:110px repeat(12,1fr);row-gap:12px;align-items:stretch}
+.cth{grid-row:1;text-align:center;padding:8px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:14px}
+.cth.alt{background:#fafbfb}
+.clane{display:flex;align-items:center;font-weight:700;font-size:14px;padding-right:8px}
+.cbar{border-radius:11px;margin:0 3px;padding:12px 14px;display:flex;align-items:center;gap:10px;border:1px solid transparent;min-height:68px;background:var(--t);border-color:rgba(22,32,42,.07)}
+.cbar:hover{border-color:var(--c)}
+.cbar .ic{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--c);color:#fff}
+.cbar .nm{font-weight:700;font-size:14.5px;line-height:1.25;color:var(--c)}
+.cbar .tm{display:none}
+.cbar .cgo{margin-left:auto;color:var(--c);opacity:.6;font-size:20px;font-weight:700}
+.crev{border-radius:11px;margin:0 3px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;background:repeating-linear-gradient(135deg,#f1f3f4 0 6px,#f8f9fa 6px 12px);border:1px dashed #cfd5d9}
+.cexam{border-radius:11px;margin:0 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--ink);color:#fff;text-align:center}
+.cexam b{font-size:16px}.cexam span{font-size:13.5px;font-weight:600;margin-top:3px}
+.cas{border-top:1px dashed var(--line);padding-top:8px;display:flex;justify-content:center;align-items:flex-start;min-height:52px}
+.cpin{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:6px 13px 6px 11px;line-height:1.2}
+.cpin b{display:block;font-size:13px}.cpin span{display:block;font-size:12px}
+.dia{width:10px;height:10px;transform:rotate(45deg);background:var(--ink);display:inline-block;border-radius:1.5px;flex:none}
+.clist{display:none}
+@media (max-width:860px){
+ .cgrid{display:none}.clist{display:block}
+ .cseg{border-top:1px solid var(--line);padding:12px 0 4px}.cseg:first-child{border-top:0;padding-top:4px}
+ .cseg>b{display:block;font-size:14px;margin-bottom:8px}
+ .clist .cbar{margin:0 0 8px;min-height:0}
+ .clist .cpin{display:inline-flex;margin:2px 0 8px}
+ .clist .cexam,.clist .crev{min-height:54px;margin:0 0 8px}
+}
 @media (max-width:1000px){
  .units{grid-template-columns:repeat(2,1fr)}
  .row2,.lhead,.cols,.lrow.open .bd{grid-template-columns:1fr}
@@ -216,13 +251,13 @@ a.unit:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
 }
 @media (max-width:640px){
  .item{grid-template-columns:40px 1fr}.item>.qz{grid-column:2;justify-self:start;flex-direction:row;gap:6px}
- .nav{padding:0 14px;gap:12px}.navlinks{display:none}.brand span.tx{display:none}
+ .nav{padding:0 14px;gap:10px}.navlinks{font-size:14px}.navlinks a{padding:5px 10px}.search{flex:1 1 auto}.brand span.tx{display:none}
  .wrap{padding:20px 14px 40px}.units{grid-template-columns:1fr}.unit{min-height:0}
  .hero h1{font-size:30px}.uhead{flex-direction:column;align-items:flex-start}
  .lrow .hd{grid-template-columns:38px 1fr 18px}.lrow .hd .chips{display:none}
 }
 @media print{
- .nav,.switch,.btns,.pn,.prep,.qset,.qz{display:none}
+ .nav,.switch,.btns,.pn,.qz{display:none}
  body{background:#fff}.col{break-inside:avoid}
 }
 </style>
@@ -235,7 +270,7 @@ a.unit:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
     <input id="q" type="search" placeholder="Search a lesson, case study or key term…" autocomplete="off" aria-label="Search lessons">
     <div class="results" id="results" role="listbox"></div>
   </div>
-  <nav class="navlinks"><a href="#/" id="nl-units">Units</a></nav>
+  <nav class="navlinks"><a href="#/curriculum" id="nl-cur">Curriculum</a></nav>
 </header>
 <main class="wrap" id="app"><div class="panel" style="margin:40px auto;max-width:620px"><h3>Open this page in a web browser</h3><p style="margin-top:8px">If this message stays on screen, the app you are viewing it in has switched off JavaScript (file previews in OneDrive, Teams, email or the iPhone/iPad Files app often do). Download the file, then open it in Chrome, Edge, Safari or Firefox.</p></div></main>
 
@@ -310,10 +345,13 @@ const progBar=(k,small)=>{const q=unitQuiz(k); if(!q.tot) return ''; const p=Mat
   return `<div class="prog"><div class="bar"><i style="width:${p}%"></i></div><div class="lab"><span>${small?'Quizzes':'Quizzes completed'}: ${q.done}/${q.tot}</span><span>${p}%</span></div></div>`;};
 function quizBtn(item,k,n,t,i){ if(!item.qz) return ''; const r=PROG[qkey(k,n,t,i)];
   return r?`<a class="qz done" href="#/q/${k}/${n}/${t}/${i}" title="Redo quiz">✓ ${r.s}/${r.m}<small>Redo</small></a>`:`<a class="qz" href="#/q/${k}/${n}/${t}/${i}">Quiz →<small>${item.qz.length} questions</small></a>`;}
-function quizSet(k,n){const l=U(k).L[n-1]; const q=lessonQuiz(k,n); if(!q.tot) return '';
+function quizPanel(k,n){const l=U(k).L[n-1]; const q=lessonQuiz(k,n); if(!q.tot) return '';
+  const p=Math.round(100*q.done/q.tot);
   const card=(it,t,i)=>{ if(!it.qz) return ''; const r=PROG[qkey(k,n,t,i)];
     return `<a class="qcard${r?' done':''}" href="#/q/${k}/${n}/${t}/${i}"><div><div class="ty">${t==='R'?'▤ Read':'▶ Watch'} ${i}</div><div class="tt">${esc(it.t)}</div></div><span class="go">${r?`✓ ${r.s}/${r.m}`:`Quiz → <small>${it.qz.length} Qs</small>`}</span></a>`;};
-  return `<div class="qset" id="qset"><h3><span>✎ Quizzes · one per resource</span><span class="st">${q.done===q.tot?'★ Lesson badge earned':`${q.done} of ${q.tot} done`}</span></h3>
+  return `<div class="col qpanel"><h3><span>Quizzes</span><span>One per resource</span></h3>
+    <div class="qhead"><div class="qbar2" role="progressbar" aria-valuemin="0" aria-valuemax="${q.tot}" aria-valuenow="${q.done}"><i style="width:${p}%"></i></div>
+    <span class="qn">${q.done} of ${q.tot} done</span>${q.done===q.tot?'<span class="badge">★ Lesson badge</span>':''}</div>
     <div class="qgrid">${l.R.map((r,i)=>card(r,'R',i+1)).join('')}${l.V.map((v,i)=>card(v,'V',i+1)).join('')}</div></div>`;}
 
 /* ---------- views ---------- */
@@ -364,33 +402,34 @@ function unitView(k,openI){
     <span class="ubadge">${icon(k).replace('width="26" height="26"','width="18" height="18"')}${u.L.length} lessons</span></div>
     <div class="list">${rows}</div></div>`;
 }
-let panels={read:false,watch:false};
+let TAB='';
 function lessonView(k,n,open){
   const u=U(k); const l=u&&u.L[n-1]; if(!l) return home();
   document.title=`L${pad(n)} ${l.t} · The Geography Primer`;
-  panels={read:open==='read'||open==='both',watch:open==='watch'||open==='both'};
+  TAB=open==='both'?'read':(['read','watch','quiz'].includes(open)?open:'');
+  const nq=lessonQuiz(k,n).tot;
   const prev=u.L[n-2], next=u.L[n];
   const sec=sectionOf(u,n-1);
   return `<div class="u-${k}"><div class="crumb"><a href="#/">Home</a> &nbsp;›&nbsp; <a href="#/u/${k}/${n}">${esc(u.name)}</a> &nbsp;›&nbsp; <b>L${pad(n)} ${esc(l.t)}</b></div>
     <div class="lhead"><div><div class="kick">${esc(sec||u.name)} · Lesson ${n} of ${u.L.length} ${badgeOf(k,n)}</div><h1>${esc(l.t)}</h1>
       <ul class="focus">${l.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-      <div class="bq"><div class="l">Big question</div><div class="q">${esc(l.bq)}</div><div class="hint">${esc(l.hint)}</div></div></div>
+      <div class="bq"><div class="l">Big question</div><div class="q">${esc(l.bq)}</div></div></div>
     <div class="switch"><button class="seg" id="b-read" aria-pressed="false">▤ Read <span class="cnt">${l.R.length}</span></button>
       <button class="seg" id="b-watch" aria-pressed="false">▶ Watch <span class="cnt">${l.V.length}</span></button>
+      ${nq?`<button class="seg" id="b-quiz" aria-pressed="false">✎ Quizzes <span class="cnt">${nq}</span></button>`:''}
       <span class="note">Tags: <span class="lvl s">Start here</span> accessible reads · <span class="lvl x">Stretch</span> peer-reviewed research, free to read</span></div>
     <div class="cols" id="cols"></div>
-    ${quizSet(k,n)}
-    <div class="prep"><b>Before the lesson</b><span>☐ Watch one video</span><span>☐ Read one “Start here” article</span><span>☐ Write a one-line answer to the big question</span><span>☐ Do the quiz for each resource you used</span></div>
     <div class="foot"><div class="terms"><b>KEY TERMS</b>${l.terms.map(t=>`<span class="chip c">${esc(t)}</span>`).join('')}</div>
       <div class="pn"><a ${prev?`href="#/l/${k}/${n-1}"`:'class="dis" aria-disabled="true"'}>← ${prev?'L'+pad(n-1):'Start'}</a><a ${next?`href="#/l/${k}/${n+1}"`:'class="dis" aria-disabled="true"'}>${next?'L'+pad(n+1):'End'} →</a></div></div></div>`;
 }
 function renderPanels(k,n){
   const l=U(k).L[n-1]; const c=$('#cols'); if(!c) return;
   let h='';
-  if(panels.read) h+=`<div class="col"><h3><span>Read</span><span>Open access · free to read</span></h3>${l.R.map((r,i)=>readItem(r,k,n,i+1)).join('')}</div>`;
-  if(panels.watch) h+=`<div class="col"><h3><span>Watch</span><span>15 min or less · checked sources</span></h3>${l.V.map((v,i)=>watchItem(v,k,n,i+1)).join('')}</div>`;
-  c.innerHTML=h; c.className='cols'+((panels.read&&panels.watch)?'':' one');
-  for(const p of ['read','watch']){const b=$('#b-'+p); b.classList.toggle('on',panels[p]); b.setAttribute('aria-pressed',panels[p]);}
+  if(TAB==='read') h=`<div class="col"><h3><span>Read</span><span>Open access · free to read</span></h3>${l.R.map((r,i)=>readItem(r,k,n,i+1)).join('')}</div>`;
+  else if(TAB==='watch') h=`<div class="col"><h3><span>Watch</span><span>15 min or less · checked sources</span></h3>${l.V.map((v,i)=>watchItem(v,k,n,i+1)).join('')}</div>`;
+  else if(TAB==='quiz') h=quizPanel(k,n);
+  c.innerHTML=h; c.className='cols one';
+  for(const p of ['read','watch','quiz']){const b=$('#b-'+p); if(!b) continue; b.classList.toggle('on',TAB===p); b.setAttribute('aria-pressed',TAB===p);}
 }
 
 
@@ -435,6 +474,37 @@ function bindQuiz(){
   upd();
 }
 
+/* ---------- curriculum ---------- */
+const CN={hyd:'Hydrology, river processes and hazards',atm:'Atmospheric processes and global climate change',earth:'Earth processes and mass movements',
+  pop:'Population and migration',water:'Water resources and management',urban:'Urban areas and management',
+  arid:'Arid environments',haz:'Hazardous environments',tat:'Trade, aid and tourism',env:'Environmental issues and management'};
+const TERMS=['Michaelmas 1','Michaelmas 2','Lent 1','Lent 2','Trinity 1','Trinity 2'];
+const CUR=[
+ {y:'Year 12',lanes:[['Paper 1',[['hyd',0,4],['atm',4,7],['earth',7,12]]],['Paper 2',[['pop',0,4],['water',4,7],['urban',7,12]]]],
+  as:[['Benchmark','M1 · October',0,2],['Benchmark','L1 · February',4,6],['End-of-year exams','T1–T2 · May–June',8,12]],
+  list:[['Michaelmas',['hyd','pop'],[['Benchmark','M1 · October']]],['Lent 1 – mid Lent 2',['atm','water'],[['Benchmark','L1 · February']]],['Mid Lent 2 – Trinity 2',['earth','urban'],[['End-of-year exams','T1–T2 · May–June']]]]},
+ {y:'Year 13',lanes:[['Paper 3',[['arid',0,4],['haz',4,8]]],['Paper 4',[['tat',0,4],['env',4,8]]]],exams:true,
+  as:[['Benchmark','M2 · November',2,4],['Trials','L1 · January',4,6]],
+  list:[['Michaelmas',['arid','tat'],[['Benchmark','M2 · November']]],['Lent',['haz','env'],[['Trials','L1 · January']]],['Trinity',[],[]]]}
+];
+function curriculumView(){
+  document.title='Curriculum · The Geography Primer';
+  const ic=k=>icon(k).replace('width="26" height="26"','width="18" height="18" stroke="#fff"');
+  const bar=(k,style)=>`<a class="cbar u-${k}" href="#/u/${k}"${style?` style="${style}"`:''}><span class="ic">${ic(k)}</span><span class="nm">${esc(CN[k])}</span><span class="cgo">›</span></a>`;
+  const pin=(a,b)=>`<div class="cpin"><i class="dia"></i><div><b>${a}</b><span>${b}</span></div></div>`;
+  const yr=Y=>{
+    let g=`<div class="cth" style="grid-column:1"></div>`+TERMS.map((t,i)=>`<div class="cth${i%2?' alt':''}" style="grid-column:${2+2*i}/${4+2*i}">${t}</div>`).join('');
+    Y.lanes.forEach(([lab,us],j)=>{g+=`<div class="clane" style="grid-row:${2+j}">${lab}</div>`+us.map(([k,a,b])=>bar(k,`grid-row:${2+j};grid-column:${2+a}/${2+b}`)).join('');});
+    if(Y.exams) g+=`<div class="crev" style="grid-row:2/4;grid-column:10/11">Revision</div><div class="cexam" style="grid-row:2/4;grid-column:11/14"><b>A Level exams</b><span>May – June</span></div>`;
+    const r=2+Y.lanes.length; g+=`<div class="clane" style="grid-row:${r}">Assessments</div>`;
+    const cells=[[0,2],[2,4],[4,6],[6,8],[8,10],[10,12]]; const used=new Set();
+    Y.as.forEach(([a,b,s,e])=>{g+=`<div class="cas" style="grid-row:${r};grid-column:${2+s}/${2+e}">${pin(a,b)}</div>`; for(let x=s;x<e;x++) used.add(x);});
+    cells.forEach(([s,e])=>{ if(!used.has(s)) g+=`<div class="cas" style="grid-row:${r};grid-column:${2+s}/${2+e}"></div>`;});
+    const list=Y.list.map(([t,us,as])=>`<div class="cseg"><b>${t}</b>${us.map(k=>bar(k)).join('')}${as.map(([a,b])=>pin(a,b)).join('')}${!us.length&&Y.exams?'<div class="crev">Revision</div><div class="cexam"><b>A Level exams</b><span>May – June</span></div>':''}</div>`).join('');
+    return `<section class="cyear"><b>${Y.y}</b><div class="cgrid">${g}</div><div class="clist">${list}</div></section>`;};
+  return `<div class="cur"><h1>Your A Level Geography course</h1>${CUR.map(yr).join('')}</div>`;
+}
+
 /* ---------- router ---------- */
 let CURH=(()=>{try{return location.hash||''}catch(e){return ''}})();
 function setH(h,push){CURH=h; try{history[push?'pushState':'replaceState'](null,'',h);}catch(e){}}
@@ -444,7 +514,8 @@ function route(){
   
   if(p[0]==='u'){ app.innerHTML=unitView(p[1],+p[2]||0); bindUnit(p[1]);
     if(p[2]){const r=$('#r'+p[2]); r&&r.scrollIntoView({block:'center'});} else scrollTo(0,0); }
-  else if(p[0]==='l'){ app.innerHTML=lessonView(p[1],+p[2],p[3]); bindLesson(p[1],+p[2]); const qs=p[3]==='quiz'&&$('#qset'); qs?qs.scrollIntoView({block:'start'}):scrollTo(0,0); }
+  else if(p[0]==='l'){ app.innerHTML=lessonView(p[1],+p[2],p[3]); bindLesson(p[1],+p[2]); scrollTo(0,0); }
+  else if(p[0]==='curriculum'){ app.innerHTML=curriculumView(); scrollTo(0,0); }
   else if(p[0]==='q'){ app.innerHTML=quizView(p[1],+p[2],p[3],+p[4]); bindQuiz(); scrollTo(0,0); }
   else if(p[0]==='how'){ app.innerHTML=home(); $('#how').scrollIntoView({behavior:'smooth'}); }
   else { app.innerHTML=home(); scrollTo(0,0); }
@@ -457,9 +528,8 @@ function bindUnit(k){
 }
 function bindLesson(k,n){
   if(!$('#cols')) return;
-  for(const p of ['read','watch']) $('#b-'+p).addEventListener('click',()=>{panels[p]=!panels[p];renderPanels(k,n);
-    const o=panels.read&&panels.watch?'both':panels.read?'read':panels.watch?'watch':'';
-    setH(`#/l/${k}/${n}`+(o?'/'+o:''));});
+  for(const p of ['read','watch','quiz']){const b=$('#b-'+p); if(!b) continue; b.addEventListener('click',()=>{TAB=TAB===p?'':p; renderPanels(k,n);
+    setH(`#/l/${k}/${n}`+(TAB?'/'+TAB:''));});}
   renderPanels(k,n);
 }
 const syncH=()=>{try{CURH=location.hash||'';}catch(e){} route();};
