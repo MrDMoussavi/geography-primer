@@ -210,6 +210,17 @@ a.unit:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
 .qbar .sc{font-weight:800;font-size:18px}
 .qbar .fb{font-size:14px;color:#33414a;flex:1;min-width:200px}
 .qbar .btn{cursor:pointer}
+.qid{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.qid label{display:flex;flex-direction:column;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--c);text-transform:uppercase;gap:4px}
+.qid label.nm{flex:2;min-width:200px}.qid label.cl{flex:1;min-width:110px}
+.qid input{border:1px solid #cfd6da;border-radius:8px;padding:8px 10px;font:inherit;font-size:15px;text-transform:none;letter-spacing:0;color:#16202a;font-weight:500}
+.qid input.err{border-color:#b91c1c;box-shadow:0 0 0 2px #f6d5d5}
+.qid input[readonly],.qq textarea[readonly]{background:#f4f6f7}
+.qmail{display:none;margin-top:12px;border:1.5px solid var(--c);background:var(--t);border-radius:12px;padding:12px 16px;font-size:14.5px;line-height:1.45}
+.qmail.on{display:block}
+.qmail{scroll-margin-top:84px}
+.qmail .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.qmail .btn{cursor:pointer;font-size:13.5px;padding:7px 12px}
 .btn.go2{background:var(--c);color:#fff}
 .btn.ghost{background:#fff;color:var(--c);border-color:var(--c)}
 
@@ -434,6 +445,35 @@ function renderPanels(k,n){
 
 
 let QS=null;
+/* ---------- quiz answers emailed to the teacher ---------- */
+const TEACHER={name:'Mr Moussavi',email:'DMoussavi@stdunstans.org.uk'};
+const SKEY='gp_student';
+const getStudent=()=>{try{return JSON.parse(localStorage.getItem(SKEY)||'{}')||{};}catch(e){return {};}};
+const setStudent=v=>{try{localStorage.setItem(SKEY,JSON.stringify(v));}catch(e){}};
+let MAIL=null;
+function mailParts(name,cls){
+  const u=U(QS.k), l=u.L[QS.n-1], it=l[QS.t==='R'?'R':'V'][QS.i-1];
+  const ans=[...document.querySelectorAll('#quiz .qq textarea')].map(t=>t.value.trim()||'(no answer)');
+  const title=it.t.length>70?it.t.slice(0,67)+'…':it.t;
+  const subject=`Primer quiz: ${name}${cls?' ('+cls+')':''} – ${u.name} L${pad(QS.n)} – ${title}`;
+  const head=`${name}${cls?', '+cls:''}\r\nL${pad(QS.n)} ${l.t}: ${it.t}`;
+  const qa=it.qz.map((q,j)=>`Q${j+1}. ${q[0]}\r\nAnswer: ${ans[j]}`).join('\r\n\r\n');
+  const full=head+'\r\n\r\n'+qa, short=head+'\r\n\r\n'+ans.map((a,j)=>`Q${j+1}: ${a}`).join('\r\n\r\n');
+  const mk=b=>`mailto:${TEACHER.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(b)}`;
+  // Windows mail apps cut mailto links at about 2,000 characters; Mac, iPhone, iPad and Android take far longer ones
+  const LIM=/Windows/i.test(navigator.userAgent)?1900:6000;
+  let url=mk(full), pasted=false;
+  if(url.length>LIM) url=mk(short);
+  if(url.length>LIM){ url=mk(head+'\r\n\r\n[Paste your answers here: Ctrl+V on Windows, Cmd+V on Mac, or press and hold on a phone or iPad. Then press Send.]\r\n'); pasted=true; }
+  return {url,full:qa,pasted};
+}
+function copyText(t){
+  try{ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).catch(()=>fallbackCopy(t)); return true;} }catch(e){}
+  return fallbackCopy(t);
+}
+function fallbackCopy(t){ try{const a=document.createElement('textarea'); a.value=t; a.setAttribute('readonly',''); a.style.position='fixed'; a.style.opacity='0';
+  document.body.appendChild(a); a.select(); const ok=document.execCommand('copy'); a.remove(); return ok;}catch(e){return false;} }
+function openMail(){ if(!MAIL) return; const a=document.createElement('a'); a.href=MAIL.url; a.target='_blank'; a.rel='noopener'; a.style.display='none'; document.body.appendChild(a); a.click(); a.remove(); }
 function quizView(k,n,t,i){
   const u=U(k), l=u&&u.L[n-1], it=l&&(t==='R'?l.R:l.V)[i-1]; if(!it||!it.qz) return home();
   document.title=`Quiz · ${it.t} · The Geography Primer`;
@@ -444,7 +484,12 @@ function quizView(k,n,t,i){
   return `<div class="u-${k}"><div class="crumb"><a href="#/">Home</a> &nbsp;›&nbsp; <a href="#/u/${k}/${n}">${esc(u.name)}</a> &nbsp;›&nbsp; <a href="#/l/${k}/${n}/${t==='R'?'read':'watch'}">L${pad(n)} ${esc(l.t)}</a> &nbsp;›&nbsp; <b>Quiz</b></div>
   <div class="quiz" id="quiz"><div class="kick">${t==='R'?'Reading':'Video'} quiz · ${it.qz.length} questions ${prev?`<span class="badge">Best ${prev.s}/${prev.m}</span>`:''}</div>
   <h1>${esc(it.t)}</h1><div class="src">${src} · <a ${ext(href)}>open the ${t==='R'?'article':'video'}</a></div>
-  <div class="qhow"><b>How it works:</b> ${t==='R'?'Read':'Watch'} first. Answer each question in a sentence or two. Then press <b>Reveal answers</b> and mark yourself: <b>Got it</b> = 1, <b>Partly</b> = ½, <b>Missed</b> = 0.</div>
+  <div class="qhow"><b>How it works:</b> ${t==='R'?'Read':'Watch'} first. Answer each question in a sentence or two. Then press <b>Reveal answers</b> and mark yourself: <b>Got it</b> = 1, <b>Partly</b> = ½, <b>Missed</b> = 0. When you reveal the answers, an email with your name and answers opens, addressed to ${TEACHER.name}. Press <b>Send</b>.</div>
+  <div class="qid"><label class="nm">Your name<input id="qname" type="text" autocomplete="name" maxlength="60" placeholder="First name and surname" value="${esc(getStudent().name||'')}"></label>
+    <label class="cl">Class<input id="qclass" type="text" maxlength="12" placeholder="e.g. 12A" value="${esc(getStudent().cls||'')}"></label></div>
+  <div class="qmail" id="qmail" role="status"><b>An email to ${TEACHER.name} has opened.</b> Check it, then press <b>Send</b>. <span id="qmailx"></span>
+    <div class="row"><button class="btn ghost" id="qmopen">Open the email again</button><button class="btn ghost" id="qmcopy">Copy my answers</button></div></div>
+
   ${it.qz.map((q,j)=>`<div class="qq" id="qq${j}"><div class="qn">Q${j+1}</div><div class="qt">${esc(q[0])}</div>
     <textarea aria-label="Your answer to question ${j+1}" placeholder="Your answer…"></textarea>
     <div class="ma"><b>Model answer</b>${esc(q[1])}</div>
@@ -458,8 +503,17 @@ function quizScore(){const it=U(QS.k).L[QS.n-1][QS.t==='R'?'R':'V'][QS.i-1]; con
 function quizFeedback(p){ if(p>=0.8) return 'Excellent: you are ready for the lesson.'; if(p>=0.5) return 'Good work. Re-read the parts you missed before the lesson.'; return 'Have another look at the resource, then try again.'; }
 function bindQuiz(){
   const Z=$('#quiz'); if(!Z) return;
-  $('#qrev').addEventListener('click',()=>{QS.rev=true; Z.classList.add('rev'); $('#qrev').style.display='none';
-    $('#qfb').textContent='Mark each answer against the model answer.'; upd(); $('#qq0').scrollIntoView({behavior:'smooth',block:'start'});});
+  MAIL=null;
+  $('#qrev').addEventListener('click',()=>{
+    const nm=$('#qname'), cl=$('#qclass'), name=nm.value.trim().replace(/\s+/g,' '), cls=cl.value.trim().toUpperCase();
+    if(!name){nm.classList.add('err'); nm.focus(); $('#qfb').textContent='Type your name first, then reveal the answers.'; return;}
+    nm.classList.remove('err'); nm.value=name; cl.value=cls; setStudent({name,cls});
+    nm.readOnly=true; cl.readOnly=true; Z.querySelectorAll('.qq textarea').forEach(t=>t.readOnly=true);
+    MAIL=mailParts(name,cls);
+    if(MAIL.pasted){copyText(MAIL.full); $('#qmailx').textContent='Your answers were too long to fit, so they have been copied: paste them into the email before sending.';}
+    $('#qmail').classList.add('on'); openMail();
+    QS.rev=true; Z.classList.add('rev'); $('#qrev').style.display='none';
+    $('#qfb').textContent='Mark each answer against the model answer.'; upd(); $('#qmail').scrollIntoView({behavior:'smooth',block:'start'});});
   Z.querySelectorAll('.mk').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return;
     const j=+g.dataset.j, v=+b.dataset.v; QS.m[j]=v; g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
     const q=$('#qq'+j); q.classList.remove('m1','m05','m0'); q.classList.add(v===1?'m1':v===0.5?'m05':'m0'); upd();}));
@@ -468,6 +522,9 @@ function bindQuiz(){
     const lq=lessonQuiz(QS.k,QS.n); $('#qsave').style.display='none'; $('#qagain').style.display='';
     $('#qfb').innerHTML=esc(quizFeedback(r.s/r.m))+' Score saved.'+(lq.done===lq.tot?' <span class="badge">★ Lesson badge earned!</span>':` (${lq.done}/${lq.tot} quizzes done for this lesson)`);});
   $('#qagain').addEventListener('click',()=>route());
+  $('#qmopen').addEventListener('click',openMail);
+  $('#qmcopy').addEventListener('click',()=>{ if(!MAIL) return; const ok=copyText(MAIL.full); $('#qmcopy').textContent=ok?'Copied ✓':'Copy failed'; });
+  $('#qname').addEventListener('input',e=>e.target.classList.remove('err'));
   function upd(){const r=quizScore(); $('#qsc').textContent=`${r.s}/${r.m}`;
     if(QS.rev&&r.done===r.m){$('#qsave').style.display=''; $('#qfb').textContent=quizFeedback(r.s/r.m);}
     else if(QS.rev) $('#qfb').textContent=`Marked ${r.done} of ${r.m}.`;}
