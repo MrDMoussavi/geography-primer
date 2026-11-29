@@ -447,6 +447,7 @@ function renderPanels(k,n){
 let QS=null;
 /* ---------- quiz answers emailed to the teacher ---------- */
 const TEACHER={name:'Mr Moussavi',email:'DMoussavi@stdunstans.org.uk'};
+const OUTLOOK='https://outlook.office.com/mail/deeplink/compose';
 const SKEY='gp_student';
 const getStudent=()=>{try{return JSON.parse(localStorage.getItem(SKEY)||'{}')||{};}catch(e){return {};}};
 const setStudent=v=>{try{localStorage.setItem(SKEY,JSON.stringify(v));}catch(e){}};
@@ -459,9 +460,9 @@ function mailParts(name,cls){
   const head=`${name}${cls?', '+cls:''}\r\nL${pad(QS.n)} ${l.t}: ${it.t}`;
   const qa=it.qz.map((q,j)=>`Q${j+1}. ${q[0]}\r\nAnswer: ${ans[j]}`).join('\r\n\r\n');
   const full=head+'\r\n\r\n'+qa, short=head+'\r\n\r\n'+ans.map((a,j)=>`Q${j+1}: ${a}`).join('\r\n\r\n');
-  const mk=b=>`mailto:${TEACHER.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(b)}`;
-  // Windows mail apps cut mailto links at about 2,000 characters; Mac, iPhone, iPad and Android take far longer ones
-  const LIM=/Windows/i.test(navigator.userAgent)?1900:6000;
+  // Opens a new message in Outlook on the web, so it is sent from the school account that is signed in there (not the device's own mail app)
+  const mk=b=>`${OUTLOOK}?to=${encodeURIComponent(TEACHER.email)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(b)}`;
+  const LIM=12000; // Outlook on the web opened a 15,500-character link in testing (29 Nov 2026)
   let url=mk(full), pasted=false;
   if(url.length>LIM) url=mk(short);
   if(url.length>LIM){ url=mk(head+'\r\n\r\n[Paste your answers here: Ctrl+V on Windows, Cmd+V on Mac, or press and hold on a phone or iPad. Then press Send.]\r\n'); pasted=true; }
@@ -484,10 +485,10 @@ function quizView(k,n,t,i){
   return `<div class="u-${k}"><div class="crumb"><a href="#/">Home</a> &nbsp;›&nbsp; <a href="#/u/${k}/${n}">${esc(u.name)}</a> &nbsp;›&nbsp; <a href="#/l/${k}/${n}/${t==='R'?'read':'watch'}">L${pad(n)} ${esc(l.t)}</a> &nbsp;›&nbsp; <b>Quiz</b></div>
   <div class="quiz" id="quiz"><div class="kick">${t==='R'?'Reading':'Video'} quiz · ${it.qz.length} questions ${prev?`<span class="badge">Best ${prev.s}/${prev.m}</span>`:''}</div>
   <h1>${esc(it.t)}</h1><div class="src">${src} · <a ${ext(href)}>open the ${t==='R'?'article':'video'}</a></div>
-  <div class="qhow"><b>How it works:</b> ${t==='R'?'Read':'Watch'} first. Answer each question in a sentence or two. Then press <b>Reveal answers</b> and mark yourself: <b>Got it</b> = 1, <b>Partly</b> = ½, <b>Missed</b> = 0. When you reveal the answers, an email with your name and answers opens, addressed to ${TEACHER.name}. Press <b>Send</b>.</div>
+  <div class="qhow"><b>How it works:</b> ${t==='R'?'Read':'Watch'} first. Answer each question in a sentence or two. Then press <b>Reveal answers</b> and mark yourself: <b>Got it</b> = 1, <b>Partly</b> = ½, <b>Missed</b> = 0. When you reveal the answers, an email with your name and answers opens in Outlook, addressed to ${TEACHER.name}. Sign in with your school account if asked, then press <b>Send</b>.</div>
   <div class="qid"><label class="nm">Your name<input id="qname" type="text" autocomplete="name" maxlength="60" placeholder="First name and surname" value="${esc(getStudent().name||'')}"></label>
     <label class="cl">Class<input id="qclass" type="text" maxlength="12" placeholder="e.g. 12A" value="${esc(getStudent().cls||'')}"></label></div>
-  <div class="qmail" id="qmail" role="status"><b>An email to ${TEACHER.name} has opened.</b> Check it, then press <b>Send</b>. <span id="qmailx"></span>
+  <div class="qmail" id="qmail" role="status"><b>An email to ${TEACHER.name} has opened in Outlook, in a new tab.</b> Sign in with your school account if asked, then press <b>Send</b>. <span id="qmailx"></span>
     <div class="row"><button class="btn ghost" id="qmopen">Open the email again</button><button class="btn ghost" id="qmcopy">Copy my answers</button></div></div>
 
   ${it.qz.map((q,j)=>`<div class="qq" id="qq${j}"><div class="qn">Q${j+1}</div><div class="qt">${esc(q[0])}</div>
