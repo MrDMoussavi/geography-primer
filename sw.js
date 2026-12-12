@@ -1,5 +1,5 @@
 // The Geography Primer – offline cache. build.py writes sw.js from this file and stamps the version.
-const V = 'gp-6727a33402';
+const V = 'gp-40b3b65fc0';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
